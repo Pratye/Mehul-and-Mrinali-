@@ -19,21 +19,21 @@ window.WEDDING = {
   // bit 2 is retired
   events: [
     {
-      id: "haldi", venue: "Poolside Area, Welcomhotel, Dwarka", bit: 0, title: "Haldi Carnival", date: "2027-01-25", time: "11 AM onwards",
+      id: "haldi", venue: "Poolside Area, Welcomehotel, Dwarka", bit: 0, title: "Haldi Carnival", date: "2027-01-25", time: "11 AM onwards",
       card: { still: "img/haldi.webp", video: "img/haldi.mp4", once: true },
-      text: "Monday, 25 January 2027, 11:00 AM onwards. A splash of sunshine, a sprinkle of traditions and a whole lot of fun! Poolside Area, 3rd Floor, Welcomhotel by ITC Hotels, Dwarka, New Delhi. Bride's Squad: shades of blue. Groom's Squad: shades of pink.",
+      text: "Monday, 25 January 2027, 11:00 AM onwards. A splash of sunshine, a sprinkle of traditions and a whole lot of fun! Poolside Area, 3rd Floor, Welcomehotel by ITC Hotels, Dwarka, New Delhi. Bride's Squad: shades of blue. Groom's Squad: shades of pink.",
       places: [{ q: "Welcomhotel by ITC Hotels, Dwarka, New Delhi", start: "110000", end: "150000" }]
     },
     {
-      id: "sagan", venue: "Viceroy Banquet, Welcomhotel, Dwarka", bit: 5, title: "Sagan & Engagement", date: "2027-01-25", time: "6 PM onwards",
+      id: "sagan", venue: "Viceroy Banquet, Welcomehotel, Dwarka", bit: 5, title: "Sagan & Engagement", date: "2027-01-25", time: "6 PM onwards",
       card: { still: "img/sagan.webp", video: "img/sagan.mp4", once: true },
-      text: "Monday, 25 January 2027, 6:00 PM onwards. A little sparkle, a little magic and a promise of forever! Viceroy Banquet, Welcomhotel by ITC Hotels, Dwarka, New Delhi. Dress code: Glitter & Sparkle.",
+      text: "Monday, 25 January 2027, 6:00 PM onwards. A little sparkle, a little magic and a promise of forever! Viceroy Banquet, Welcomehotel by ITC Hotels, Dwarka, New Delhi. Dress code: Glitter & Sparkle.",
       places: [{ q: "Welcomhotel by ITC Hotels, Dwarka, New Delhi", start: "180000", end: "220000" }]
     },
     {
-      id: "baraat", venue: "Welcomhotel, Dwarka, then Veda Farms", bit: 1, title: "Band Baaja Baraat", date: "2027-01-26", time: "Ghud Chadi 12 PM\nBaraat 1 PM",
+      id: "baraat", venue: "Welcomehotel, Dwarka, then Veda Farms", bit: 1, title: "Band Baaja Baraat", date: "2027-01-26", time: "Ghud Chadi 12 PM\nBaraat 1 PM",
       card: { still: "img/baraat.webp", video: "img/baraat.mp4", once: true },
-      text: "Tuesday, 26 January 2027. Ghud Chadi, 12:00 PM, Welcomhotel by ITC Hotels, Dwarka, New Delhi. Reception of Baraat, 1:00 PM, Magnolia Lawns, Veda Farms & Banquet, 54, Main Road, Kapas Hera Extension, New Delhi.",
+      text: "Tuesday, 26 January 2027. Ghud Chadi, 12:00 PM, Welcomehotel by ITC Hotels, Dwarka, New Delhi. Reception of Baraat, 1:00 PM, Magnolia Lawns, Veda Farms & Banquet, 54, Main Road, Kapas Hera Extension, New Delhi.",
       places: [
         { label: "Ghud Chadi", q: "Welcomhotel by ITC Hotels, Dwarka, New Delhi", start: "120000", end: "130000" },
         { label: "Reception of Baraat", q: "Veda Farms & Banquet, 54 Main Road, Kapas Hera Extension, New Delhi 110061", start: "130000", end: "160000" }
