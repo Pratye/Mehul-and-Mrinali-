@@ -59,7 +59,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 #names i{font:400 36px/1 "Great Vibes",cursive;color:var(--gold);margin:6px 0 0}
 #ask{font:600 13px/1.6 Mukta,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#6b3f16}
 #dates{font:600 25px var(--serif);color:var(--wine);margin-top:8px}
-#tag{font:italic 600 21px var(--serif);color:var(--wine);margin-top:4px}
+#tag{display:inline-block;margin-top:12px;padding:8px 20px;border-radius:99px;background:linear-gradient(135deg,var(--wine),#c2436b);border:2px solid var(--gold2);color:#ffe9b0;font:italic 700 23px var(--serif);box-shadow:0 0 0 4px #e9c46a40,0 6px 14px #0004}
 /* countdown: quiet serif figures between hairlines */
 #countdown{padding:40px 22px;background:var(--ivory);color:#6b3f16}
 #countdown h2{font:400 38px/1.2 "Great Vibes",cursive;color:var(--wine)}
