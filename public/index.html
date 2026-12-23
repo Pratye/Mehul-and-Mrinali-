@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mehul and Mrinali's wedding</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#9c3f4f">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Mukta:wght@400;600&display=swap">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body class="closed">
+<div id="cover">
+  <div class="bg"></div>
+  <img class="hang h1" src="img/marigolds.svg" alt=""><img class="hang h2" src="img/marigolds.svg" alt="">
+  <img class="hang h3" src="img/marigolds.svg" alt=""><img class="hang h4" src="img/marigolds.svg" alt="">
+  <p class="lead" aria-hidden="true">A wedding invitation</p>
+  <button id="open" type="button">
+    <span class="env" aria-hidden="true">
+      <span class="back"></span>
+      <span class="letter"><svg class="crown-top" viewBox="0 0 360 130" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="#fff3df" d="M0 131V100Q0 80 22 78Q14 52 46 46Q56 22 104 26Q130 8 158 18Q172 14 180 0Q188 14 202 18Q230 8 256 26Q304 22 314 46Q346 52 338 78Q360 80 360 100V131Z"/>
+        <path fill="none" stroke="#b98d45" stroke-width="4" d="M2 131V100Q2 82 24 79Q16 53 47 48Q57 24 105 28Q131 10 159 20Q173 16 180 3Q187 16 201 20Q229 10 255 28Q303 24 313 48Q344 53 336 79Q358 82 358 100V131"/>
+      </svg><span class="sheet"><img src="img/om.webp" alt=""><b>Mehul &amp; Mrinali</b></span></span>
+      <span class="front"></span>
+      <span class="flap"></span>
+      <span class="medal">M<i>&amp;</i>M</span>
+    </span>
+    <span class="tap">Tap to open your invitation</span>
+  </button>
+</div>
+<button id="tune" type="button" aria-label="Turn music off" hidden>♫</button>
+<div id="stage">
+  <header id="hero">
+    <img class="deco top hl" src="art/canopy-top.svg" alt=""><img class="deco top hr" src="art/canopy-top.svg" alt="">
+    <img class="deco palm pl" src="art/palm.svg" alt=""><img class="deco palm pr" src="art/palm.svg" alt="">
+    <div class="arch">
+      <svg class="crown-top" viewBox="0 0 360 130" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="#fff3df" d="M0 131V100Q0 80 22 78Q14 52 46 46Q56 22 104 26Q130 8 158 18Q172 14 180 0Q188 14 202 18Q230 8 256 26Q304 22 314 46Q346 52 338 78Q360 80 360 100V131Z"/>
+        <path fill="none" stroke="#b98d45" stroke-width="4" d="M2 131V100Q2 82 24 79Q16 53 47 48Q57 24 105 28Q131 10 159 20Q173 16 180 3Q187 16 201 20Q229 10 255 28Q303 24 313 48Q344 53 336 79Q358 82 358 100V131"/>
+      </svg>
+      <div class="in">
+        <img src="img/om.webp" alt="Om" width="220" height="105">
+        <h1 id="names"></h1>
+        <p id="ask">invite you to celebrate their wedding</p>
+        <p id="dates"></p>
+      </div>
+    </div>
+    <div class="gwrap"><img class="deco garden hl" src="art/garden.svg" alt="Painted garden with elephants, peacocks and a pavilion"><img class="deco garden hr" src="art/garden.svg" alt=""></div>
+  </header>
+
+  <main id="rest">
+    <section id="countdown" role="timer" aria-label="Countdown to the wedding">
+      <h2>Shubh Muhurat</h2>
+      <p id="cdLabel">Counting down to the pheras</p>
+      <div id="clock"><span class="dial" id="rD"><b id="cdD">0</b><small>Days</small></span><span class="dial" id="rH"><b id="cdH">0</b><small>Hours</small></span><span class="dial" id="rM"><b id="cdM">0</b><small>Minutes</small></span><span class="dial" id="rS"><b id="cdS">0</b><small>Seconds</small></span></div>
+      <p id="cdWhen"></p>
+      <a id="cdSave" target="_blank" rel="noopener">Save the date</a>
+    </section>
+    <section id="events">
+      <h2>The Celebrations</h2>
+      <p class="sub">Tap a scroll to open it, tap again to close</p>
+      <ol id="days"></ol>
+    </section>
+    <section id="rsvp">
+      <h2>RSVP</h2>
+      <p class="sub">Kindly let us know</p>
+      <form id="form">
+        <label class="f">Your name<input id="rsvpName" autocomplete="name" maxlength="80" required placeholder="Your name or family name"></label>
+        <fieldset><legend>Will you attend?</legend><div class="choice">
+          <label><input type="radio" name="attend" id="attend-yes" checked><span>Joyfully accept</span></label>
+          <label><input type="radio" name="attend" id="attend-no"><span>Regretfully decline</span></label>
+        </div></fieldset>
+        <fieldset id="extras"><legend>How many people are coming?</legend><div class="step">
+          <button type="button" id="less" aria-label="Fewer guests">−</button><output id="count">1</output><button type="button" id="more" aria-label="More guests">+</button>
+        </div></fieldset>
+        <label class="f">A note for the couple (optional)<textarea id="note" rows="2" maxlength="400"></textarea></label>
+        <button id="send">Send RSVP</button>
+        <p id="said" role="status"></p>
+      </form>
+    </section>
+    <footer id="thanks">
+      <img id="procession" src="img/procession.webp" width="866" height="675" alt="The groom on a decorated white horse, with a dhol player and dancing guests">
+      <h2 id="lead"></h2>
+      <p id="thankText"></p>
+      <p id="signOff"></p>
+      <p id="signers"></p>
+      <p id="thankFrom"></p>
+    </footer>
+  </main>
+</div>
+
+<script src="js/content.js"></script>
+<script src="js/invite.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>

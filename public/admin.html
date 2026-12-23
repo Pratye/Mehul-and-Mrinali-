@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Invite links and RSVPs</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<style>
+:root{color-scheme:light;--wine:#96284a;--gold:#b98d45;--ivory:#fff5e9}
+[hidden]{display:none!important}
+*{box-sizing:border-box}
+body{margin:0;background:#fbe0d6;color:#3b2420;font:17px/1.45 system-ui,sans-serif}
+main{max-width:480px;margin:auto;padding:24px 16px 48px}
+h1,h2{font-family:Georgia,serif;color:var(--wine);margin:0 0 4px}
+form,.card{background:var(--ivory);border:1px solid var(--gold);border-radius:16px;padding:18px;margin-top:16px}
+fieldset{border:0;padding:0;margin:18px 0 0}legend,.f{font-weight:600}legend{padding:0 0 6px}
+.f{display:block}
+input[type=text],input[type=password]{display:block;width:100%;font:inherit;padding:11px 12px;margin-top:6px;border:1px solid var(--gold);border-radius:10px;background:#fff}
+.opt{display:flex;gap:10px;align-items:center;min-height:44px}
+.opt input{width:20px;height:20px;accent-color:var(--wine);flex:none}
+.opt small{display:block;color:#80605a}
+button,.btn{font:600 16px system-ui,sans-serif;min-height:48px;padding:10px 18px;border-radius:99px;border:1px solid var(--wine);background:var(--ivory);color:var(--wine);text-decoration:none;display:inline-grid;place-items:center;cursor:pointer}
+.main{width:100%;margin-top:20px;background:var(--wine);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+#link{width:100%;font:13px/1.4 monospace;word-break:break-all;border:1px dashed var(--gold);border-radius:10px;padding:10px;margin-top:10px;user-select:all}
+#error{color:#a3121f;font-weight:600;margin:12px 0 0}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.stats div{border:1px solid var(--gold);border-radius:12px;padding:8px 10px}.stats b{display:block;font:600 28px/1.1 Georgia,serif;color:var(--wine)}.stats span{font-size:13px}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:15px}td{border-top:1px solid #b98d4566;padding:6px 0}td+td{text-align:right;font-weight:600}
+textarea,select,.num{font:inherit;border:1px solid var(--gold);border-radius:10px;background:#fff;padding:8px}textarea{width:100%;margin-top:6px}.row input.num{width:80px;margin:0}
+.guest{border-top:1px solid #b98d4566;padding:14px 0}.guest strong{display:block}.guest small{display:block;color:#80605a}.guest button{font-size:14px;min-height:44px;padding:6px 14px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Invites and RSVPs</h1>
+  <form class="card" id="login">
+    <p id="setupNote" hidden>Choose a password for your tracker (8 characters or more). Do this now, before you share any link.</p>
+    <label class="f">Password<input type="password" id="pass" autocomplete="current-password" required></label>
+    <button class="main" id="go">Open</button>
+    <p id="loginError" role="alert"></p>
+  </form>
+  <div id="app" hidden>
+    <form id="form">
+      <h2>Make an invite link</h2>
+      <fieldset><legend>Invitation is from</legend>
+        <label class="opt"><input type="radio" name="side" value="b" id="side-b" checked><span>Bride's side (Mrinali)</span></label>
+        <label class="opt"><input type="radio" name="side" value="g" id="side-g"><span>Groom's side (Mehul)</span></label>
+      </fieldset>
+      <fieldset><legend>Invited to</legend><div id="events"></div></fieldset>
+      <button class="main">Create invite link</button>
+      <p id="error" role="alert"></p>
+    </form>
+    <section class="card" id="result" hidden>
+      <h2 id="who"></h2><p id="summary"></p><div id="link"></div>
+      <div class="row"><button type="button" id="copy">Copy link</button><a class="btn" id="wa" target="_blank" rel="noopener">Send on WhatsApp</a><a class="btn" id="open" target="_blank" rel="noopener">Preview</a></div>
+    </section>
+    <section class="card">
+      <h2>RSVP tracker</h2>
+      <label class="f">Show <select id="filter"><option value="">Both sides</option><option value="b">Bride's side</option><option value="g">Groom's side</option></select></label>
+      <div class="stats" id="stats"></div>
+      <table><caption style="text-align:left;font-weight:600;margin-top:12px">People per event</caption><tbody id="per"></tbody></table>
+      <div id="list"></div>
+      <div class="row"><button type="button" id="refresh">Refresh</button><button type="button" id="export">Copy list for a spreadsheet</button></div>
+      <p id="trackError" role="alert"></p>
+      <textarea id="dump" rows="5" hidden readonly></textarea>
+    </section>
+  </div>
+</main>
+<script src="js/content.js"></script>
+<script src="js/invite.js"></script>
+<script>
+const $ = id => document.getElementById(id), W = WEDDING;
+const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+let key = "", replies = [];
+try { key = sessionStorage.getItem("key") || ""; } catch {}
+for (const e of W.events) {
+  const l = el("label", { className: "opt" });
+  l.append(el("input", { type: "checkbox", id: "ev-" + e.id, checked: true }), el("span", { textContent: e.title }));
+  $("events").append(l);
+}
+$("form").oninput = () => { $("result").hidden = true; $("error").textContent = ""; };
+$("form").onsubmit = ev => {
+  ev.preventDefault();
+  const side = document.querySelector("[name=side]:checked").value, events = W.events.filter(e => $("ev-" + e.id).checked);
+  if (!events.length) { $("error").textContent = "Tick at least one event."; return; }
+  const link = location.origin + "/#" + Invite.encode({ side, events: events.map(e => e.id) });
+  $("result").hidden = false;
+  $("who").textContent = W.sides[side].label;
+  $("summary").textContent = events.map(e => e.title).join(", ");
+  $("link").textContent = link; $("open").href = link;
+  $("wa").href = "https://wa.me/?text=" + encodeURIComponent(`${W.couple(side)} invite you to celebrate their wedding. Your invitation:\n${link}`);
+  $("copy").textContent = "Copy link";
+  $("copy").onclick = async () => { try { await navigator.clipboard.writeText(link); $("copy").textContent = "Copied"; } catch { getSelection().selectAllChildren($("link")); } };
+  $("result").scrollIntoView({ behavior: "smooth" });
+};
+const shown = () => replies.filter(r => !$("filter").value || r.side === $("filter").value).sort((a, b) => b.at.localeCompare(a.at));
+function render() {
+  const list = shown(), yes = list.filter(r => r.attend === "yes"), people = l => l.reduce((n, r) => n + r.count, 0);
+  $("stats").replaceChildren(...[[list.length, "Replies"], [people(yes), "People coming"], [yes.length, "Accepted"], [list.length - yes.length, "Declined"]]
+    .map(([n, t]) => el("div", {}, el("b", { textContent: n }), el("span", { textContent: t }))));
+  $("per").replaceChildren(...W.events.map(e => el("tr", {}, el("td", { textContent: e.title }), el("td", { textContent: people(yes.filter(r => r.events.includes(e.id))) }))));
+  $("list").replaceChildren(...list.map(r => {
+    const del = el("button", { type: "button", textContent: "Remove" });
+    del.onclick = async () => {
+      if (del.textContent === "Remove") { del.textContent = "Tap again to remove"; return; }
+      try { await api("DELETE", "?id=" + encodeURIComponent(r.id)); await refresh(); } catch (e) { $("trackError").textContent = e.message; }
+    };
+    return el("div", { className: "guest" }, el("strong", { textContent: r.name }),
+      el("small", { textContent: `${W.sides[r.side].label} · ${r.attend === "yes" ? "Coming: " + r.count : "Not coming"} · ${new Date(r.at).toLocaleDateString("en-IN", { day: "numeric", month: "short" })}` }),
+      ...(r.note ? [el("small", { textContent: "Note: " + r.note })] : []), el("div", { className: "row" }, del));
+  }));
+}
+async function api(method = "GET", query = "") {
+  const res = await fetch("/api/admin" + query, { method, headers: { "x-admin-key": encodeURIComponent(key) } });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || "Couldn't reach the tracker");
+  return data;
+}
+async function refresh() { replies = (await api()).replies; $("trackError").textContent = ""; render(); }
+async function enter() {
+  try {
+    await refresh();
+    try { sessionStorage.setItem("key", key); } catch {}
+    $("login").hidden = true; $("app").hidden = false;
+  } catch (e) { $("loginError").textContent = e.message; }
+}
+let setup = false;
+$("login").onsubmit = async ev => {
+  ev.preventDefault(); key = $("pass").value; $("loginError").textContent = "";
+  if (setup) {
+    try { await api("PUT"); setup = false; } catch (e) { $("loginError").textContent = e.message; return; }
+  }
+  enter();
+};
+fetch("/api/admin").then(r => r.json()).then(d => {
+  if (d.setup) { setup = true; $("setupNote").hidden = false; $("go").textContent = "Set password"; $("pass").autocomplete = "new-password"; }
+  else if (d.error && d.error !== "Wrong password") $("loginError").textContent = d.error;
+}).catch(() => {});
+$("filter").onchange = render;
+$("refresh").onclick = () => refresh().catch(e => $("trackError").textContent = e.message);
+setInterval(() => { if (!$("app").hidden && !document.hidden) refresh().catch(() => {}); }, 30000);
+$("export").onclick = async () => {
+  const clean = v => String(v ?? "").replace(/[\t\r\n]+/g, " ").replace(/^[=+\-@]/, "'$&");
+  const rows = [["Name", "Side", "Reply", "People", "Events", "Note", "Sent"], ...shown().map(r => [r.name, W.sides[r.side].label, r.attend === "yes" ? "Coming" : "Not coming", r.count, W.events.filter(e => r.events.includes(e.id)).map(e => e.title).join(", "), r.note, r.at])];
+  const text = rows.map(r => r.map(clean).join("\t")).join("\n");
+  try { await navigator.clipboard.writeText(text); $("export").textContent = "Copied. Paste into Sheets or Excel"; }
+  catch { $("dump").hidden = false; $("dump").value = text; $("dump").select(); }
+};
+if (key) enter();
+</script>
+</body>
+</html>
