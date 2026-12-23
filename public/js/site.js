@@ -58,7 +58,7 @@
     move(q(".arch"), [{ opacity: 0 }, { opacity: 1 }], 1, 1200);
     const lines = [...document.querySelectorAll(".arch .in > *")];
     lines.forEach((el, i) => move(el, [{ opacity: 0, transform: "translateY(24px)" }, { opacity: 1, transform: "none" }], 800, 1500 + i * 260));
-    for (const el of [q("#open .env"), q(".tap"), q(".lead"), ...document.querySelectorAll("#cover .hang")])
+    for (const el of [q("#open .env"), q(".tap"), q(".lead"), ...document.querySelectorAll("#cover .say")])
       move(el, [{ opacity: 1 }, { opacity: 0 }], 450);
     move(q("#cover .bg"), [{ opacity: 1 }, { opacity: 0 }], 900, 250);
     await move(card, [box(from), box(to)], 1200).finished;
@@ -66,8 +66,26 @@
     $("cover").hidden = true;
     document.body.classList.replace("closed", "opened");
     $("stage").inert = false;
-    preload();
+    glide();
   };
+
+  // drift down to the scrolls after the names have been read; any touch hands control back
+  function glide() {
+    const stops = ["touchstart", "wheel", "pointerdown", "keydown"];
+    let stopped = false, frame;
+    const stop = () => { stopped = true; clearTimeout(wait); cancelAnimationFrame(frame); stops.forEach(t => removeEventListener(t, stop)); };
+    stops.forEach(t => addEventListener(t, stop, { passive: true }));
+    const wait = setTimeout(() => {
+      const from = scrollY, to = from + $("days").closest("section").getBoundingClientRect().top, began = performance.now();
+      const step = now => {
+        if (stopped) return;
+        const p = Math.min((now - began) / 3200, 1);
+        scrollTo({ top: from + (to - from) * (.5 - Math.cos(Math.PI * p) / 2), behavior: "instant" });
+        if (p < 1) frame = requestAnimationFrame(step); else stop();
+      };
+      frame = requestAnimationFrame(step);
+    }, 2200);
+  }
 
   // countdown to the pheras (or the guest's first event), in India time wherever the guest is
   function tick() {
@@ -92,9 +110,10 @@
   film.setAttribute("aria-hidden", "true");
   const still = make("img", { alt: "" });
   let current = null, busy = false, timer, drops = [];
-  const CARD_SPEED = 1.6; // how fast each card draws itself
+  const CARD_SPEED = 2.5; // how fast each card draws itself
   // fetch the card animations ahead of time, one by one, so a tapped scroll starts at once
   const ready = new Map();
+  setTimeout(preload); // start as soon as the page is up
   async function preload() {
     if (navigator.connection?.saveData) return;
     for (const e of events) {
@@ -119,7 +138,8 @@
         make("strong", { textContent: e.title }),
         make("span", { className: "time", textContent: e.time }),
         make("span", { className: "venue", textContent: e.venue })));
-      b.onclick = () => toggle(e, li);
+      if (e === events[0]) b.append(make("span", { className: "guide", ariaHidden: "true" }, make("b"), make("span", { textContent: "Tap to open" })));
+      b.onclick = () => { document.querySelector(".guide")?.remove(); toggle(e, li); };
       return li;
     }));
   }
@@ -144,7 +164,7 @@
     li.classList.add("open");
     const z = scroll.getBoundingClientRect(), full = Math.round(screen.clientWidth * 16 / 9), tall = z.height - closed + full;
     scrollTo({ top: scrollY + z.top - Math.max(10, (innerHeight - tall) / 2), behavior: "smooth" });
-    const fly = move(scroll, [{ transform: `translate(${a.left + a.width / 2 - z.left - z.width / 2}px, ${a.top + a.height / 2 - z.top - z.height / 2}px) scale(${a.width / z.width})` }, { transform: "none" }], 1000);
+    const fly = move(scroll, [{ transform: `translate(${a.left + a.width / 2 - z.left - z.width / 2}px, ${a.top + a.height / 2 - z.top - z.height / 2}px) scale(${a.width / z.width})` }, { transform: "none" }], 700);
     await fly.finished; fly.cancel();
     film.classList.remove("on"); still.remove();
     film.muted = true; film.src = ready.get(e.card.video) || e.card.video; film.defaultPlaybackRate = film.playbackRate = CARD_SPEED; // her animation is the only thing that draws the card
@@ -154,7 +174,7 @@
     film.onerror = () => { if (film.getAttribute("src")) fallback(); };
     film.play().catch(err => { if (err.name === "NotAllowedError") fallback(); });
     shower(li);
-    const grow = move(screen, [{ height: closed + "px" }, { height: full + "px" }], 3000, 0, "cubic-bezier(.4,0,.2,1)");
+    const grow = move(screen, [{ height: closed + "px" }, { height: full + "px" }], 1800, 0, "cubic-bezier(.4,0,.2,1)");
     await grow.finished;
     screen.style.height = full + "px"; grow.cancel();
     li.append(links(e));

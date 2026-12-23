@@ -12,17 +12,9 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 #stage{max-width:500px;margin:auto;background:var(--ivory);overflow:hidden}
 
 /* cover: a sealed envelope under marigold strings */
-#cover{position:fixed;inset:0;z-index:10;overflow:hidden;color:var(--ivory);display:flex;flex-direction:column;align-items:center;justify-content:center}
-#cover .bg{position:absolute;inset:0;background:radial-gradient(circle,#ffd98a33 2px,#0000 3px) 0 0/26px 26px,radial-gradient(circle at 50% 45%,#17797a,#0a474c 75%)}
-.lead,#open{position:relative}
-.hang{position:absolute;top:-8px;width:20px;transform-origin:50% 0;animation:sway 3.5s ease-in-out infinite alternate}
-.h1{left:7%}.h2{left:22%;top:-90px;animation-delay:-1s}.h3{right:22%;top:-90px;animation-delay:-2s}.h4{right:7%;animation-delay:-3s}
 @keyframes sway{from{rotate:-4deg}to{rotate:4deg}}
-.lead{font:italic 500 26px var(--serif);color:var(--gold2);margin-bottom:128px}
-#open{border:0;background:none;color:inherit;display:flex;flex-direction:column;align-items:center;gap:8px;padding:0;width:min(84vw,340px)}
 .env{display:block;position:relative;width:100%;aspect-ratio:3/2;perspective:900px;margin-bottom:26px;filter:drop-shadow(0 18px 20px #0007)}
 .env>span{position:absolute;display:block}
-.back{inset:0;background:#7d1d42;border-radius:8px}
 .letter{left:6%;right:6%;top:6%;height:88%;z-index:2}
 .letter,.flyer{display:flex!important;flex-direction:column;text-align:center;color:var(--wine)}
 .letter .crown-top,.flyer .crown-top{height:auto;aspect-ratio:2.9;flex:none}
@@ -31,13 +23,8 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 .sheet b{font:400 34px "Great Vibes",cursive;color:#7a3b12}
 .flyer{position:fixed;margin:0;z-index:6}
 .flyer .sheet b{display:none}
-.front{inset:0;z-index:3;border-radius:0 0 8px 8px;clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);background:linear-gradient(160deg,#d85a7c,#a82a55)}
-.flap{left:0;right:0;top:0;height:60%;z-index:4;transform-origin:50% 0;clip-path:polygon(0 0,100% 0,50% 100%);background:linear-gradient(#e87a92,#b9355f)}
-.medal{left:50%;top:60%;translate:-50% -50%;z-index:5;width:86px;height:86px;border-radius:50%;display:flex!important;align-items:center;justify-content:center;gap:3px;font:600 24px var(--serif);color:#6b1c30;background:radial-gradient(circle at 35% 30%,#fff0c8,var(--gold2) 45%,var(--gold));box-shadow:0 0 0 4px #9c3f4f,0 0 0 6px var(--gold),0 6px 14px #0006;animation:breathe 1.4s ease-in-out infinite alternate}
-.medal i{font-weight:500;font-size:18px}
 @keyframes breathe{to{scale:1.1}}
 #openName{font:600 30px/1.2 var(--serif);text-align:center;overflow-wrap:anywhere}
-.tap{font-size:15px;letter-spacing:.06em;color:var(--gold2)}
 
 /* names: a scalloped palace arch in a painted garden */
 #hero{position:relative;padding-top:92px;text-align:center;overflow:hidden;background:radial-gradient(circle,#b98d4533 2px,#0000 3px) 0 0/24px 24px,linear-gradient(#f4dcae,#fbe9cc 60%,#f6e3c2)}
@@ -148,3 +135,34 @@ fieldset{border:0;margin:0;padding:0}legend{font-weight:600;font-size:15px;paddi
 .links a[href*="calendar.google"],#cdSave{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.5' y='5' width='17' height='15.5' rx='2.5'/%3E%3Cpath d='M3.5 10h17M8 3v4M16 3v4M9 15l2 2 4-4'/%3E%3C/svg%3E")}
 .links button{flex:1 1 100%}
 #cdSave{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;margin-top:14px;padding:12px 28px;border-radius:16px;background:var(--wine);color:#fff6e8;border:1px solid var(--gold);outline:1px solid var(--gold2);outline-offset:-5px;font-size:16px;letter-spacing:.02em;text-decoration:none;box-shadow:0 4px 12px #0003}
+
+/* opening screen: palace garden, sealed envelope */
+#cover{position:fixed;inset:0;z-index:10;overflow:hidden;color:#3b2420}
+#cover .bg{position:absolute;inset:0;background:#efe4d8}
+.scene{position:absolute;left:50%;top:50%;translate:-50% -50%;width:min(max(100vw,calc(100dvh * 1170 / 2113)),560px);aspect-ratio:1170/2113;container-type:inline-size}
+img.scene{display:block;max-width:none}
+.lead{position:absolute;left:0;right:0;top:19.8%;margin:0;text-align:center;font:400 5.6cqw/1.4 "Yatra One",var(--serif);color:#a0393a}
+#open{position:absolute;left:0;right:0;top:25.8%;border:0;background:none;color:inherit;padding:0;display:flex;flex-direction:column;align-items:center}
+#open .env{width:65cqw;margin:0}
+.back{inset:0;border-radius:2.5cqw;background:#bb667a}
+.front{inset:0;z-index:3;border-radius:2.5cqw;overflow:hidden}
+.flap{left:0;right:0;top:0;height:57%;z-index:4;transform-origin:50% 0}
+.front svg,.flap svg{display:block;width:100%;height:100%}
+.medal{left:50%;top:57%;translate:-50% -50%;z-index:5;width:13cqw;height:13cqw;border-radius:50%;display:flex!important;align-items:center;justify-content:center;font:600 4cqw var(--serif);color:#6b4a1c;background:radial-gradient(circle at 40% 30%,#fbe9b8,#d9b76a 75%);border:.9cqw solid #c19d55;box-shadow:inset 0 0 0 .3cqw #fbe9b8,0 1cqw 2cqw #0004;animation:breathe 1.4s ease-in-out infinite alternate}
+.hashtag{margin-top:6cqw;font:400 8cqw/1.2 "Yatra One",var(--serif);color:#c22f5a;white-space:nowrap}
+.hashtag span:nth-child(2){color:#cf6d27}.hashtag span:nth-child(3){color:#38818a}
+.line{margin-top:3cqw;text-align:center;font:italic 500 6.4cqw/1.25 var(--serif);color:#3d6139}
+.tap{margin-top:4cqw;padding:2.6cqw 5.6cqw;border-radius:99px;border:1px solid #8d7038;background:#fffaf0;font:600 4.5cqw var(--serif);color:#57431f;box-shadow:0 1cqw 2.5cqw #0002;animation:breathe 1.4s ease-in-out infinite alternate}
+.rain{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.rain i{position:absolute;left:var(--x);top:-20px;width:var(--s);height:var(--s);border-radius:70% 0 70% 70%;background:#e9a9b4;opacity:.75;animation:drift var(--t) linear var(--d) infinite}
+@keyframes drift{to{translate:40px calc(100dvh + 40px);rotate:420deg}}
+/* tap-to-open pointer on the first scroll */
+.invite{position:relative}
+.guide{position:absolute;left:50%;top:50%;translate:-50% -50%;z-index:3;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
+.guide b{width:46px;height:46px;border-radius:50%;background:#fff6e8;border:3px solid var(--wine);box-shadow:0 0 0 0 #fff8;animation:ping 1.2s ease-out infinite}
+.guide b::after{content:"";display:block;width:14px;height:14px;margin:13px;border-radius:50%;background:var(--wine)}
+.guide span{white-space:nowrap;padding:6px 14px;border-radius:99px;background:var(--wine);color:#fff6e8;border:1px solid var(--gold2);font:600 14px Mukta,sans-serif;box-shadow:0 4px 10px #0005}
+@keyframes ping{0%{box-shadow:0 0 0 0 #fffc,0 0 0 0 #96284a99;scale:1}40%{scale:.86}100%{box-shadow:0 0 0 14px #fff0,0 0 0 26px #96284a00;scale:1}}
+#open .letter{overflow:hidden}
+#open .letter .sheet b{font-size:6cqw;line-height:1.2}
+#open .letter .sheet img{width:22cqw;height:auto}
