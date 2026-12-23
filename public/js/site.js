@@ -50,19 +50,15 @@
     Object.assign(card.style, box(from));
     $("cover").append(card);
     letter.style.visibility = "hidden";
-    // background pieces wait off to their own side, then slide in
-    const side = (sel, x, delay) => move(q(sel), [{ transform: `translateX(${x}%)` }, { transform: "none" }], 1700, delay);
-    side(".top.hl", -55, 1100); side(".top.hr", 55, 1100);
-    side(".pl", -110, 1300); side(".pr", -110, 1300); // .pr is mirrored, so minus means "from the right"
-    side(".garden.hl", -55, 1500); side(".garden.hr", 55, 1500);
     move(q(".arch"), [{ opacity: 0 }, { opacity: 1 }], 1, 1200);
     const lines = [...document.querySelectorAll(".arch .in > *")];
     lines.forEach((el, i) => move(el, [{ opacity: 0, transform: "translateY(24px)" }, { opacity: 1, transform: "none" }], 800, 1500 + i * 260));
     for (const el of [q("#open .env"), q(".tap"), q(".lead"), ...document.querySelectorAll("#cover .say")])
       move(el, [{ opacity: 1 }, { opacity: 0 }], 450);
     move(q("#cover .bg"), [{ opacity: 1 }, { opacity: 0 }], 900, 250);
-    await move(card, [box(from), box(to)], 1200).finished;
-    await move(card, [{ opacity: 1 }, { opacity: 0 }], 400).finished;
+    // the letter grows and melts into the arch already painted in the garden
+    move(card, [{ opacity: 1 }, { opacity: 0 }], 1100, 150);
+    await move(card, [box(from), box(to)], 1300).finished;
     $("cover").hidden = true;
     document.body.classList.replace("closed", "opened");
     $("stage").inert = false;
@@ -84,7 +80,7 @@
         if (p < 1) frame = requestAnimationFrame(step); else stop();
       };
       frame = requestAnimationFrame(step);
-    }, 2200);
+    }, 3200);
   }
 
   // countdown to the pheras (or the guest's first event), in India time wherever the guest is
