@@ -26,7 +26,7 @@ window.WEDDING = {
     },
     {
       id: "sagan", venue: "Viceroy Banquet, Welcomhotel, Dwarka", bit: 5, title: "Sagan & Engagement", date: "2027-01-25", time: "6 PM onwards",
-      card: { still: "img/sagan.webp", video: "img/sagan.mp4", once: true, music: true },
+      card: { still: "img/sagan.webp", video: "img/sagan.mp4", once: true },
       text: "Monday, 25 January 2027, 6:00 PM onwards. A little sparkle, a little magic and a promise of forever! Viceroy Banquet, Welcomhotel by ITC Hotels, Dwarka, New Delhi. Dress code: Glitter & Sparkle.",
       places: [{ q: "Welcomhotel by ITC Hotels, Dwarka, New Delhi", start: "180000", end: "220000" }]
     },
