@@ -17,7 +17,7 @@
   }
   $("stage").inert = true;
   const ease = "cubic-bezier(.45,.05,.25,1)";
-  const SPEED = 1.4; // raise to make the opening and scrolls faster
+  const SPEED = 2.2; // raise to make the opening and scrolls faster
   const move = (el, frames, duration, delay = 0, easing = ease) => el.animate(frames, { duration: duration / SPEED, delay: delay / SPEED, easing, fill: "both" });
   // seal pops, flap lifts, letter rises, then the couple arrives line by line
   const song = new Audio("audio/theme.mp3");
@@ -66,6 +66,7 @@
     $("cover").hidden = true;
     document.body.classList.replace("closed", "opened");
     $("stage").inert = false;
+    preload();
   };
 
   // countdown to the pheras (or the guest's first event), in India time wherever the guest is
@@ -91,6 +92,15 @@
   film.setAttribute("aria-hidden", "true");
   const still = make("img", { alt: "" });
   let current = null, busy = false, timer, drops = [];
+  const CARD_SPEED = 1.6; // how fast each card draws itself
+  // fetch the card animations ahead of time, one by one, so a tapped scroll starts at once
+  const ready = new Map();
+  async function preload() {
+    if (navigator.connection?.saveData) return;
+    for (const e of events) {
+      try { const r = await fetch(e.card.video); if (r.ok) ready.set(e.card.video, URL.createObjectURL(await r.blob())); } catch {}
+    }
+  }
 
   // timeline: a small rolled scroll for each event, left and right, with date and time across the line
   function list() {
@@ -137,7 +147,7 @@
     const fly = move(scroll, [{ transform: `translate(${a.left + a.width / 2 - z.left - z.width / 2}px, ${a.top + a.height / 2 - z.top - z.height / 2}px) scale(${a.width / z.width})` }, { transform: "none" }], 1000);
     await fly.finished; fly.cancel();
     film.classList.remove("on"); still.remove();
-    film.muted = true; film.src = e.card.video; // her animation is the only thing that draws the card
+    film.muted = true; film.src = ready.get(e.card.video) || e.card.video; film.defaultPlaybackRate = film.playbackRate = CARD_SPEED; // her animation is the only thing that draws the card
     screen.append(film);
     const fallback = () => { if (current?.li !== li) return; still.src = e.card.still; still.alt = e.title + " invitation"; screen.append(still); };
     film.onplaying = () => { still.remove(); film.classList.add("on"); };
@@ -173,7 +183,7 @@
     if (e.card.music) {
       const m = make("button", { type: "button", textContent: "Play music" });
       m.onclick = () => {
-        film.muted = !film.muted; m.textContent = film.muted ? "Play music" : "Music off";
+        film.muted = !film.muted; film.playbackRate = film.muted ? CARD_SPEED : 1; m.textContent = film.muted ? "Play music" : "Music off";
         music(film.muted); // the card's own song takes over from the background music
         if (!film.muted) { film.currentTime = 0; film.play().catch(() => {}); }
       };
