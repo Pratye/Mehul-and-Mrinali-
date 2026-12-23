@@ -17,7 +17,8 @@
   }
   $("stage").inert = true;
   const ease = "cubic-bezier(.45,.05,.25,1)";
-  const move = (el, frames, duration, delay = 0, easing = ease) => el.animate(frames, { duration, delay, easing, fill: "both" });
+  const SPEED = 1.4; // raise to make the opening and scrolls faster
+  const move = (el, frames, duration, delay = 0, easing = ease) => el.animate(frames, { duration: duration / SPEED, delay: delay / SPEED, easing, fill: "both" });
   // seal pops, flap lifts, letter rises, then the couple arrives line by line
   const song = new Audio("audio/theme.mp3");
   song.loop = true; song.preload = "none"; song.volume = .7;
