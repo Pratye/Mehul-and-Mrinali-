@@ -141,3 +141,11 @@ fieldset{border:0;margin:0;padding:0}legend{font-weight:600;font-size:15px;paddi
 #tune.off{opacity:.65;background:#6d5a55}
 #tune.off::after{content:"";position:absolute;left:9px;right:9px;top:50%;height:2px;background:#fff;rotate:-45deg}
 
+/* directions and calendar stand out from the other links */
+.links a{flex:1 1 140px;min-height:52px;padding:8px 14px;background:var(--wine);color:#fff;border:2px solid var(--gold2);border-radius:18px;font-size:16px;text-align:center;box-shadow:0 4px 10px #0004}
+.links a[href*="calendar.google"]::before{content:"📅" / ""}
+.links a[href*="/maps/"]::before{content:"📍" / ""}
+.links a{display:flex;align-items:center;justify-content:center;gap:6px}
+.links button{flex:1 1 100%}
+#cdSave{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:52px;margin-top:14px;padding:10px 26px;border-radius:99px;background:var(--wine);color:#fff;border:2px solid var(--gold2);font-size:16px;text-decoration:none;box-shadow:0 4px 10px #0004}
+#cdSave::before{content:"📅" / ""}
