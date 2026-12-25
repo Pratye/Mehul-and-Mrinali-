@@ -4,8 +4,8 @@ window.WEDDING = {
   year: 2027,
   // The guest's own side is named first on their invite.
   sides: {
-    g: { label: "Groom's side", name: "Mehul", parents: "s/o Dr. Seema and Dr. Rajnish Gupta", from: "From the groom's side" },
-    b: { label: "Bride's side", name: "Mrinali", parents: "d/o Mrs. Megha and Mr. Sanjeev Gupta", from: "From the bride's side" }
+    g: { label: "Groom's side", name: "Mehul", parents: "s/o Dr. Seema and Dr. Rajnish Gupta", from: "From the groom's side", grand: "Beloved grandson of\nSmt. Mithlesh Gupta and Late Shri M.S. Gupta" },
+    b: { label: "Bride's side", name: "Mrinali", parents: "d/o Mrs. Megha and Mr. Sanjeev Gupta", from: "From the bride's side", grand: "Beloved granddaughter of\nLate Smt. Veena and Late Shri S.K. Gupta" }
   },
   thanks: {
     lead: "The celebrations wouldn't be complete without you!",

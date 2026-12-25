@@ -10,10 +10,15 @@
     // bride-side links wear the sister's own style: blush paper, flower garland, leaf-green lettering
     document.body.classList.toggle("bride", guest?.side === "b");
     events = guest ? W.events.filter(e => guest.events.includes(e.id)) : [];
-    $("names").replaceChildren(...W.order(guest?.side).flatMap((k, i) => [...(i ? [make("i", { textContent: "and" })] : []),
-      make("b", { textContent: W.sides[k].name }), make("small", { textContent: W.sides[k].parents })]));
+    $("names").replaceChildren(...W.order(guest?.side).flatMap((k, i) => [...(i ? [make("i", { textContent: guest?.side === "b" ? "&" : "and" })] : []),
+      make("b", { textContent: W.sides[k].name }), make("small", { textContent: W.sides[k].parents }),
+      ...(guest?.side === "b" ? [make("em", { textContent: W.sides[k].grand })] : [])]));
     $("rest").hidden = !guest;
-    $("ask").textContent = guest ? "invite you to celebrate their wedding" : "Please open the personal link you were sent to see your invitation.";
+    $("ask").textContent = guest ? guest.side === "b" ? "cordially invite you to their wedding" : "invite you to celebrate their wedding" : "Please open the personal link you were sent to see your invitation.";
+    if (guest?.side === "b") {
+      document.querySelectorAll("#cover img.scene").forEach(i => i.src = "img/cover-bride.webp");
+      document.querySelector("#rsvp .sub").textContent = "Kindly let us know, so that we can make every arrangement for you to have a wonderful time with us";
+    }
     const days = [...new Set(events.map(e => day(e.date).getDate()))];
     $("dates").textContent = days.length ? `${days.join(" and ")} ${day(events[0].date).toLocaleDateString("en-IN", { month: "long" })} ${W.year}` : "";
   }
@@ -93,7 +98,7 @@
     const at = Date.parse(`${target.date}T${place.start.slice(0, 2)}:${place.start.slice(2, 4)}:00+05:30`);
     const left = Math.max(0, Math.floor((at - Date.now()) / 1000));
     $("cdLabel").textContent = !left ? "The celebrations have begun!" : "Counting down to " + (target.id === "phere" ? "the pheras" : target.title);
-    $("cdWhen").textContent = day(target.date).toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long" }) + " · " + target.time.replace(" onwards", "") + "\n" + target.venue;
+    $("cdWhen").textContent = day(target.date).toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long" }) + " · " + target.time.replace(" onwards", "") + (guest.side === "b" ? "" : "\n" + target.venue);
     $("cdSave").href = "https://calendar.google.com/calendar/render?" + new URLSearchParams({ action: "TEMPLATE", text: `${target.title}: ${W.couple(guest.side)}'s wedding`, dates: `${d}T${place.start}/${d}T${place.end}`, ctz: "Asia/Kolkata", location: place.q });
     $("clock").hidden = !left;
     for (const [k, value] of [["D", Math.floor(left / 86400)], ["H", Math.floor(left / 3600) % 24], ["M", Math.floor(left / 60) % 60], ["S", left % 60]]) {
@@ -250,8 +255,12 @@
     if (!guest) return;
     const T = W.thanks;
     $("lead").textContent = T.lead; $("thankText").textContent = T.text; $("signOff").textContent = T.signOff;
-    $("signers").textContent = T.signers[guest.side];
+    $("signers").textContent = guest.side === "b" ? "Gupta Family" : T.signers[guest.side];
     $("thankFrom").textContent = W.sides[guest.side].from;
+    const dates = [...new Set(events.map(e => e.date))].sort();
+    $("joining").hidden = !(guest.side === "b" && dates.length > 1);
+    $("joinDays").replaceChildren(...[...dates.map(d => `${day(d).getDate()}th January`), "Both days"].map((t, i) =>
+      make("label", {}, make("input", { type: "radio", name: "join", value: t, checked: i === dates.length }), make("span", { textContent: t }))));
     key = "rsvp:" + Invite.encode(guest);
     state = { name: "", attend: "yes", count: 1, note: "", id: "", sentAs: "" };
     try { state = { ...state, ...JSON.parse(localStorage.getItem(key)) }; } catch {}
@@ -271,7 +280,7 @@
     state.sentAs = name.toLowerCase(); keep();
     $("send").disabled = true; $("said").textContent = "Sending…";
     try {
-      const res = await fetch("/api/rsvp", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ id: state.id, side: guest.side, events: guest.events, name, attend: state.attend, count: state.count, note: state.note.trim() }) });
+      const res = await fetch("/api/rsvp", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ id: state.id, side: guest.side, events: guest.events, name, attend: state.attend, count: state.count, note: [$("joining").hidden || state.attend !== "yes" ? "" : "Joining: " + document.querySelector("[name=join]:checked").value + ".", state.note.trim()].filter(Boolean).join(" ") }) });
       if (!res.ok) throw new Error();
       $("said").textContent = state.attend === "yes" ? "Thank you! Your RSVP is in. We can't wait to see you." : "Thank you for letting us know.";
     } catch { $("said").textContent = "That didn't send. Please check your internet and tap Send RSVP again."; }
