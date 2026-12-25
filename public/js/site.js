@@ -7,6 +7,8 @@
   // whose invite is this?
   function greet() {
     guest = Invite.decode(location.hash);
+    // bride-side links wear the sister's own style: blush paper, flower garland, leaf-green lettering
+    document.body.classList.toggle("bride", guest?.side === "b");
     events = guest ? W.events.filter(e => guest.events.includes(e.id)) : [];
     $("names").replaceChildren(...W.order(guest?.side).flatMap((k, i) => [...(i ? [make("i", { textContent: "and" })] : []),
       make("b", { textContent: W.sides[k].name }), make("small", { textContent: W.sides[k].parents })]));

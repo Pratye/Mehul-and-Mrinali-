@@ -172,3 +172,25 @@ img.scene{display:block;max-width:none}
 #signers{font:600 23px/1.35 var(--serif);color:#3d6139}
 #thankFrom{margin-top:18px;font:600 12px/1.5 Mukta,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#8a6a2f}
 .foot{display:block;width:100%;height:auto;margin-top:-10px}
+
+/* bride-side invites */
+.br{display:none}
+body.bride .br{display:block}
+.bride #hero{height:auto;min-height:100vh;min-height:100svh;background:#f8e7e1;display:flex}
+.bride #hero>img.scene{display:none}
+.bride #hero div.scene{position:static;translate:none;width:100%;max-width:none;aspect-ratio:auto;display:flex;flex-direction:column;min-height:inherit}
+.bride .arch{position:static;height:auto;flex:1;padding:14px 8px}
+.bride .arch .in>img{display:none}
+.bride .shubh{font:600 24px/1.4 Laila,serif;color:var(--wine)}
+.bride .together{font:600 11px/1.6 Mukta,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8a6a2f;margin:6px 0 8px}
+.bride #names b{font:400 17cqw/1.15 "Pinyon Script","Great Vibes",cursive;color:#3d6139}
+.bride #names i{color:var(--wine)}
+.bride #ask{margin-top:4cqw}
+.bride #dates,.bride #tag{display:none}
+.bride .foot{width:100%;height:auto}
+.bride #countdown,.bride #events,.bride #rsvp{background:#f8e7e1;color:#3d6139}
+.bride #rest h2{color:#3d6139;font-family:"Great Vibes",cursive;font-weight:400}
+.bride #rest .sub{color:#6b7f5e}
+.bride #countdown{background:#fbefea}
+.bride .dial b{color:#3d6139}
+.bride #rsvp{background:#fbefea}
