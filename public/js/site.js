@@ -18,7 +18,9 @@
     $("rest").hidden = !guest;
     $("ask").textContent = guest ? guest.side === "b" ? "cordially invite you to their wedding" : "invite you to celebrate their wedding" : "Please open the personal link you were sent to see your invitation.";
     if (guest?.side === "b") {
-      document.querySelectorAll("#cover img.scene").forEach(i => i.src = "img/cover-bride.webp");
+      document.querySelectorAll("#cover img.scene").forEach(i => i.src = "img/cover-bride.webp?v=16");
+      document.body.append(document.querySelector("#hero .rain") || document.querySelector("body > .rain")); // petals fall over the whole page
+      $("tune").hidden = false;
     }
     const days = [...new Set(events.map(e => day(e.date).getDate()))];
     $("dates").textContent = days.length ? `${days.join(" and ")} ${day(events[0].date).toLocaleDateString("en-IN", { month: "long" })} ${W.year}` : "";
@@ -70,8 +72,18 @@
     $("cover").hidden = true;
     document.body.classList.replace("closed", "opened");
     $("stage").inert = false;
-    glide();
+    if (guest?.side === "b") pager(); else glide();
   };
+
+  // bride-side: a "Scroll down" button that shrinks to an arrow and leaves at the end
+  function pager() {
+    const down = $("down"), see = () => {
+      down.hidden = scrollY + innerHeight > document.documentElement.scrollHeight - 40;
+      down.classList.toggle("small", scrollY > 40);
+    };
+    down.onclick = () => scrollBy({ top: innerHeight * .8, behavior: "smooth" });
+    addEventListener("scroll", see, { passive: true }); see();
+  }
 
   // drift down to the scrolls after the names have been read; any touch hands control back
   function glide() {
