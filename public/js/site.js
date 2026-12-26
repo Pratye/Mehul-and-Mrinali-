@@ -2,26 +2,20 @@
   const $ = id => document.getElementById(id), W = WEDDING;
   const day = iso => { const [y, m, d] = iso.split("-"); return new Date(y, m - 1, d); };
   const make = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
-  let guest, events, state, key, opener = null;
+  let guest, events, opener = null;
 
   // whose invite is this?
   function greet() {
     guest = Invite.decode(location.hash);
-    // bride-side links wear the sister's own style: blush paper, flower garland, leaf-green lettering
-    document.body.classList.toggle("bride", guest?.side === "b");
     events = guest ? W.events.filter(e => guest.events.includes(e.id)) : [];
-    // bride-side invites name the hotel in full, as the sister wrote it
-    if (guest?.side === "b") events = events.map(e => ({ ...e, venue: e.venue.replace("Welcomhotel, Dwarka", "Welcomhotel by ITC Hotels") }));
-    $("names").replaceChildren(...W.order(guest?.side).flatMap((k, i) => [...(i ? [make("i", { textContent: guest?.side === "b" ? "&" : "and" })] : []),
+    $("names").replaceChildren(...W.order(guest?.side).flatMap((k, i) => [...(i ? [make("i", { textContent: "&" })] : []),
       make("b", { textContent: W.sides[k].name }), make("small", { textContent: W.sides[k].parents }),
-      ...(guest?.side === "b" ? [make("em", { textContent: W.sides[k].grand })] : [])]));
+      make("em", { textContent: W.sides[k].grand })]));
     $("rest").hidden = !guest;
-    $("ask").textContent = guest ? guest.side === "b" ? "cordially invite you to their wedding" : "invite you to celebrate their wedding" : "Please open the personal link you were sent to see your invitation.";
-    if (guest?.side === "b") {
-      document.querySelectorAll("#cover img.scene").forEach(i => i.src = "img/cover-bride.webp?v=16");
-      document.body.append(document.querySelector("#hero .rain") || document.querySelector("body > .rain")); // petals fall over the whole page
-      $("tune").hidden = false;
-    }
+    $("ask").textContent = guest ? "cordially invite you to their wedding" : "Please open the personal link you were sent to see your invitation.";
+    document.querySelector("#open .sheet b").textContent = W.couple(guest?.side || "b");
+    document.body.append(document.querySelector("#hero .rain") || document.querySelector("body > .rain")); // petals fall over the whole page
+    $("tune").hidden = !guest;
     const days = [...new Set(events.map(e => day(e.date).getDate()))];
     $("dates").textContent = days.length ? `${days.join(" and ")} ${day(events[0].date).toLocaleDateString("en-IN", { month: "long" })} ${W.year}` : "";
   }
@@ -72,10 +66,10 @@
     $("cover").hidden = true;
     document.body.classList.replace("closed", "opened");
     $("stage").inert = false;
-    if (guest?.side === "b") pager(); else glide();
+    pager();
   };
 
-  // bride-side: a "Scroll down" button that shrinks to an arrow and leaves at the end
+  // a "Scroll down" button that shrinks to an arrow and leaves at the end
   function pager() {
     const down = $("down"), see = () => {
       down.hidden = scrollY + innerHeight > document.documentElement.scrollHeight - 40;
@@ -83,24 +77,6 @@
     };
     down.onclick = () => scrollBy({ top: innerHeight * .8, behavior: "smooth" });
     addEventListener("scroll", see, { passive: true }); see();
-  }
-
-  // drift down to the scrolls after the names have been read; any touch hands control back
-  function glide() {
-    const stops = ["touchstart", "wheel", "pointerdown", "keydown"];
-    let stopped = false, frame;
-    const stop = () => { stopped = true; clearTimeout(wait); cancelAnimationFrame(frame); stops.forEach(t => removeEventListener(t, stop)); };
-    stops.forEach(t => addEventListener(t, stop, { passive: true }));
-    const wait = setTimeout(() => {
-      const from = scrollY, to = from + $("days").closest("section").getBoundingClientRect().top, began = performance.now();
-      const step = now => {
-        if (stopped) return;
-        const p = Math.min((now - began) / 3200, 1);
-        scrollTo({ top: from + (to - from) * (.5 - Math.cos(Math.PI * p) / 2), behavior: "instant" });
-        if (p < 1) frame = requestAnimationFrame(step); else stop();
-      };
-      frame = requestAnimationFrame(step);
-    }, 3200);
   }
 
   // countdown to the pheras (or the guest's first event), in India time wherever the guest is
@@ -111,7 +87,7 @@
     const at = Date.parse(`${target.date}T${place.start.slice(0, 2)}:${place.start.slice(2, 4)}:00+05:30`);
     const left = Math.max(0, Math.floor((at - Date.now()) / 1000));
     $("cdLabel").textContent = !left ? "The celebrations have begun!" : "Counting down to " + (target.id === "phere" ? "the pheras" : target.title);
-    $("cdWhen").textContent = day(target.date).toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long" }) + " · " + target.time.replace(" onwards", "") + (guest.side === "b" ? "" : "\n" + target.venue);
+    $("cdWhen").textContent = day(target.date).toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long" }) + " · " + target.time.replace(" onwards", "");
     $("cdSave").href = "https://calendar.google.com/calendar/render?" + new URLSearchParams({ action: "TEMPLATE", text: `${target.title}: ${W.couple(guest.side)}'s wedding`, dates: `${d}T${place.start}/${d}T${place.end}`, ctz: "Asia/Kolkata", location: place.q });
     $("clock").hidden = !left;
     for (const [k, value] of [["D", Math.floor(left / 86400)], ["H", Math.floor(left / 3600) % 24], ["M", Math.floor(left / 60) % 60], ["S", left % 60]]) {
@@ -126,7 +102,6 @@
   film.setAttribute("aria-hidden", "true");
   const still = make("img", { alt: "" });
   let current = null, busy = false, timer, drops = [];
-  const CARD_SPEED = 2.5; // how fast each card draws itself
   // fetch the card animations ahead of time, one by one, so a tapped scroll starts at once
   const ready = new Map();
   setTimeout(preload); // start as soon as the page is up
@@ -183,7 +158,7 @@
     const fly = move(scroll, [{ transform: `translate(${a.left + a.width / 2 - z.left - z.width / 2}px, ${a.top + a.height / 2 - z.top - z.height / 2}px) scale(${a.width / z.width})` }, { transform: "none" }], 700);
     await fly.finished; fly.cancel();
     film.classList.remove("on"); still.remove();
-    film.muted = true; film.src = ready.get(e.card.video) || e.card.video; film.defaultPlaybackRate = film.playbackRate = CARD_SPEED; // her animation is the only thing that draws the card
+    film.muted = true; film.src = ready.get(e.card.video) || e.card.video; // her animation is the only thing that draws the card
     screen.append(film);
     const fallback = () => { if (current?.li !== li) return; still.src = e.card.still; still.alt = e.title + " invitation"; screen.append(still); };
     film.onplaying = () => { still.remove(); film.classList.add("on"); };
@@ -216,19 +191,10 @@
   function links(e) {
     const d = e.date.replaceAll("-", "");
     const box = make("div", { className: "links" }, make("p", { className: "sr", textContent: e.title + ". " + e.text }));
-    if (e.card.music) {
-      const m = make("button", { type: "button", textContent: "Play music" });
-      m.onclick = () => {
-        film.muted = !film.muted; film.playbackRate = film.muted ? CARD_SPEED : 1; m.textContent = film.muted ? "Play music" : "Music off";
-        music(film.muted); // the card's own song takes over from the background music
-        if (!film.muted) { film.currentTime = 0; film.play().catch(() => {}); }
-      };
-      film.onended = () => { film.muted = true; m.textContent = "Play music"; music(true); };
-      box.append(m);
-    }
-    for (const p of e.places) box.append(
-      make("a", { textContent: p.label ? "Map: " + p.label : "Directions", target: "_blank", rel: "noopener", href: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(p.q) }),
-      make("a", { textContent: p.label ? "Save: " + p.label : "Add to calendar", target: "_blank", rel: "noopener", href: "https://calendar.google.com/calendar/render?" + new URLSearchParams({ action: "TEMPLATE", text: `${p.label || e.title}: ${W.couple(guest.side)}'s wedding`, dates: `${d}T${p.start}/${d}T${p.end}`, ctz: "Asia/Kolkata", location: p.q }) }));
+    for (const p of e.places) box.append(make("div", { className: "pair" },
+      ...(p.label ? [make("p", { textContent: p.label })] : []),
+      make("a", { className: "map", textContent: "Directions", ariaLabel: "Directions to " + (p.label || e.title), target: "_blank", rel: "noopener", href: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(p.q) }),
+      make("a", { textContent: "Add to calendar", ariaLabel: "Add " + (p.label || e.title) + " to calendar", target: "_blank", rel: "noopener", href: "https://calendar.google.com/calendar/render?" + new URLSearchParams({ action: "TEMPLATE", text: `${p.label || e.title}: ${W.couple(guest.side)}'s wedding`, dates: `${d}T${p.start}/${d}T${p.end}`, ctz: "Asia/Kolkata", location: p.q }) })));
     return box;
   }
 
@@ -257,46 +223,13 @@
   function reset() { film.muted = true; clearPetals(current?.li); film.pause(); film.removeAttribute("src"); film.remove(); still.remove(); current = null; busy = false; }
   addEventListener("keydown", ev => { if (ev.key === "Escape" && current) toggle(current.e, current.li); });
 
-  // reply: saved straight to the couple's tracker
-  const keep = () => { try { localStorage.setItem(key, JSON.stringify(state)); } catch {} };
-  const count = by => {
-    state.count = Math.min(Math.max((state.count | 0) + by, 1), 20);
-    $("count").textContent = state.count; $("less").disabled = state.count <= 1; $("more").disabled = state.count >= 20; keep();
-  };
-  const showYes = () => $("extras").hidden = !$("attend-yes").checked;
-  function reply() {
+  function closing() {
     if (!guest) return;
-    const T = W.thanks;
-    const curly = t => guest.side === "b" ? t.replaceAll("'", "’") : t;
+    const T = W.thanks, curly = t => t.replaceAll("'", "’");
     $("lead").textContent = curly(T.lead); $("thankText").textContent = curly(T.text); $("signOff").textContent = T.signOff;
-    $("signers").textContent = guest.side === "b" ? "Gupta Family" : T.signers[guest.side];
-    $("thankFrom").textContent = W.sides[guest.side].from;
-    key = "rsvp:" + Invite.encode(guest);
-    state = { name: "", attend: "yes", count: 1, note: "", id: "", sentAs: "" };
-    try { state = { ...state, ...JSON.parse(localStorage.getItem(key)) }; } catch {}
-    $("rsvpName").value = state.name; $("note").value = state.note; $("attend-" + state.attend).checked = true;
-    $("said").textContent = ""; count(0); showYes();
+    $("signers").textContent = T.signers[guest.side];
   }
-  $("less").onclick = () => count(-1); $("more").onclick = () => count(1);
-  $("rsvpName").oninput = () => { state.name = $("rsvpName").value; keep(); };
-  $("note").oninput = () => { state.note = $("note").value; keep(); };
-  for (const v of ["yes", "no"]) $("attend-" + v).onchange = () => { state.attend = v; keep(); showYes(); };
-  $("form").onsubmit = async ev => {
-    ev.preventDefault();
-    const name = state.name.trim();
-    if (!name) { $("said").textContent = "Please enter your name."; return; }
-    // the same person sending again updates their reply; a different name is a new one
-    if (!state.id || state.sentAs !== name.toLowerCase()) state.id = Array.from(crypto.getRandomValues(new Uint8Array(12)), b => b.toString(16).padStart(2, "0")).join("");
-    state.sentAs = name.toLowerCase(); keep();
-    $("send").disabled = true; $("said").textContent = "Sending…";
-    try {
-      const res = await fetch("/api/rsvp", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ id: state.id, side: guest.side, events: guest.events, name, attend: state.attend, count: state.count, note: state.note.trim() }) });
-      if (!res.ok) throw new Error();
-      $("said").textContent = state.attend === "yes" ? "Thank you! Your RSVP is in. We can't wait to see you." : "Thank you for letting us know.";
-    } catch { $("said").textContent = "That didn't send. Please check your internet and tap Send RSVP again."; }
-    $("send").disabled = false;
-  };
-  const build = () => { reset(); greet(); tick(); list(); reply(); };
+  const build = () => { reset(); greet(); tick(); list(); closing(); };
   build();
   addEventListener("hashchange", build);
 }

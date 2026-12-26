@@ -174,9 +174,6 @@ img.scene{display:block;max-width:none}
 .foot{display:block;width:100%;height:auto;margin-top:-10px}
 
 /* bride-side invites: copied from the sister's design. cqw values are measured on a 390px wide phone */
-body:not(.bride) .br{display:none}
-body.bride .br{display:block}
-body.bride .gs{display:none}
 body.bride{background:#e6d3a8}
 .bride{--green:#205e30}
 .bride #stage{max-width:520px}
@@ -203,7 +200,7 @@ body.bride{background:#e6d3a8}
 .bride .letter,.bride .flyer{background:#f4e8de url(../img/bride-paper.webp) 0 0/520px auto;border-radius:4px;overflow:hidden}
 .bride .sheet{background:none;border:0}
 .bride #open .letter .sheet img,.bride .flyer .sheet img{width:100%;height:auto;margin:0}
-.bride #open .letter .sheet b{font:400 9.2cqw/1.2 "Imperial Script",cursive;color:var(--wine);margin-top:-37cqw}
+.bride #open .letter .sheet b{display:block;position:relative;font:400 9.2cqw/1.2 "Imperial Script",cursive;color:var(--wine);margin-top:-37cqw}
 .bride .flyer .sheet b{display:none}
 /* names */
 .bride #hero{height:auto;min-height:min(100svh,calc(min(100vw,520px) * 1.75 + 40px));display:grid;container-type:normal}
@@ -250,3 +247,9 @@ body.bride{background:#e6d3a8}
 body>.rain{position:fixed;z-index:8}
 .bride .rain i{background:linear-gradient(135deg,#f6d3d6,#dd97a4);border-radius:60% 10% 60% 60%;opacity:.8}
 .bride .rain i:nth-child(n+8){display:none}
+/* buttons under an open scroll: each place keeps its two on one line */
+.bride .links{display:block}
+.bride .links .pair{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 10px}
+.bride .links .pair+.pair{margin-top:16px}
+.bride .links .pair p{flex:0 0 100%;margin:0;text-align:center;font:600 19px/1.2 var(--serif);color:var(--wine)}
+.bride .links .pair a,.bride .links .pair a.map{height:48px;min-height:0;white-space:nowrap;font-size:min(4.9vw,19px);padding:0 min(4.2vw,17px)}

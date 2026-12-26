@@ -11,43 +11,44 @@ window.WEDDING = {
     lead: "The celebrations wouldn't be complete without you!",
     text: "Come for the love, stay for the laughter, dance, endless pictures and memories we'll cherish forever.",
     signOff: "Lots of love,",
-    signers: { g: "Sabhya, Tarang & Arvikk", b: "Anish, Ghanisht, Pratye, Akshit & Leepakshi" }
+    signers: { g: "Sabhya, Tarang & Arvikk", b: "Gupta Family" }
   },
   // places: start and end are used for the calendar entry (end times are estimates)
   // card: the picture and animation exported from Canva
+  // the draw-in speed is built into each video, so all cards finish together in about 3.6 seconds
   // once: plays through once, then rests on the finished card. music: the card has a soundtrack.
   // bit 2 is retired
   events: [
     {
-      id: "haldi", venue: "Poolside Area, Welcomhotel, Dwarka", bit: 0, title: "Haldi Carnival", date: "2027-01-25", time: "11 AM onwards",
-      card: { still: "img/haldi.webp", video: "img/haldi.mp4", once: true },
+      id: "haldi", venue: "Poolside Area, Welcomhotel by ITC Hotels", bit: 0, title: "Haldi Carnival", date: "2027-01-25", time: "11 AM onwards",
+      card: { still: "img/haldi.webp?v=20", video: "img/haldi.mp4?v=20", once: true },
       text: "Monday, 25 January 2027, 11:00 AM onwards. A splash of sunshine, a sprinkle of traditions and a whole lot of fun! Poolside Area, 3rd Floor, Welcomhotel by ITC Hotels, Dwarka, New Delhi. Bride's Squad: shades of blue. Groom's Squad: shades of pink.",
       places: [{ q: "Welcomhotel by ITC Hotels, Dwarka, New Delhi", start: "110000", end: "150000" }]
     },
     {
-      id: "sagan", venue: "Viceroy Banquet, Welcomhotel, Dwarka", bit: 5, title: "Sagan & Engagement", date: "2027-01-25", time: "6 PM onwards",
-      card: { still: "img/sagan.webp", video: "img/sagan.mp4", once: true },
+      id: "sagan", venue: "Viceroy Banquet, Welcomhotel by ITC Hotels", bit: 5, title: "Sagan & Engagement", date: "2027-01-25", time: "6 PM onwards",
+      card: { still: "img/sagan.webp?v=20", video: "img/sagan.mp4?v=20", once: true },
       text: "Monday, 25 January 2027, 6:00 PM onwards. A little sparkle, a little magic and a promise of forever! Viceroy Banquet, Welcomhotel by ITC Hotels, Dwarka, New Delhi. Dress code: Glitter & Sparkle.",
       places: [{ q: "Welcomhotel by ITC Hotels, Dwarka, New Delhi", start: "180000", end: "220000" }]
     },
     {
-      id: "baraat", venue: "Welcomhotel, Dwarka, then Veda Farms", bit: 1, title: "Band Baaja Baraat", date: "2027-01-26", time: "Ghud Chadi 12 PM\nBaraat 1 PM",
-      card: { still: "img/baraat.webp", video: "img/baraat.mp4", once: true },
-      text: "Tuesday, 26 January 2027. Ghud Chadi, 12:00 PM, Welcomhotel by ITC Hotels, Dwarka, New Delhi. Reception of Baraat, 1:00 PM, Magnolia Lawns, Veda Farms & Banquet, 54, Main Road, Kapas Hera Extension, New Delhi.",
+      id: "baraat", venue: "Welcomhotel by ITC Hotels, then Veda Farms", bit: 1, title: "Band Baaja Baraat", date: "2027-01-26", time: "Ghud Chadi 12 PM\nChaddat 2 PM",
+      card: { still: "img/baraat.webp?v=20", video: "img/baraat.mp4?v=20", once: true },
+      text: "Tuesday, 26 January 2027. Ghud Chadi, 12:00 PM, Welcomhotel by ITC Hotels, Dwarka, New Delhi. Chaddat, 2:00 PM, Magnolia Lawns, Veda Farms & Banquet, 54, Main Road, Kapas Hera Extension, New Delhi.",
       places: [
         { label: "Ghud Chadi", q: "Welcomhotel by ITC Hotels, Dwarka, New Delhi", start: "120000", end: "130000" },
-        { label: "Reception of Baraat", q: "Veda Farms & Banquet, 54 Main Road, Kapas Hera Extension, New Delhi 110061", start: "130000", end: "160000" }
+        { label: "Chaddat", q: "Veda Farms & Banquet, 54 Main Road, Kapas Hera Extension, New Delhi 110061", start: "140000", end: "160000" }
       ]
     },
     {
-      id: "phere", venue: "Magnolia Lawns, Veda Farms", bit: 3, title: "Varmala & Phere", date: "2027-01-26", time: "4 PM onwards",
-      card: { still: "img/phere.webp", video: "img/phere.mp4", once: true },
+      id: "phere", venue: "Magnolia Lawns, Veda Farms", bit: 3, title: "The Sacred Vows - Phere", date: "2027-01-26", time: "4 PM onwards",
+      card: { still: "img/phere.webp?v=20", video: "img/phere.mp4?v=20", once: true },
       text: "A sunset to forever. Tuesday, 26 January 2027, 4:00 PM onwards. Magnolia Lawns, Veda Farms & Banquet, 54, Main Road, Kapas Hera Extension, New Delhi 110061. Followed by Wedding Reception and Dinner.",
       places: [{ q: "Veda Farms & Banquet, 54 Main Road, Kapas Hera Extension, New Delhi 110061", start: "160000", end: "190000" }]
     },
     {
       id: "reception", venue: "Magnolia Lawns, Veda Farms", bit: 4, title: "Wedding Reception", date: "2027-01-26", time: "7 PM onwards",
-      card: { still: "img/reception.webp", video: "img/reception.mp4", once: true },
+      card: { still: "img/reception.webp?v=20", video: "img/reception.mp4?v=20", once: true },
       text: "And the celebrations continue. Tuesday, 26 January 2027, 7:00 PM onwards. Magnolia Lawns, Veda Farms & Banquet, 54, Main Road, Kapas Hera Extension, New Delhi.",
       places: [{ q: "Veda Farms & Banquet, 54 Main Road, Kapas Hera Extension, New Delhi 110061", start: "190000", end: "230000" }]
     }
